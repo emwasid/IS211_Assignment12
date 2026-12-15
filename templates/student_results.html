@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Results</title>
+</head>
+<body>
+
+    <h1>Quiz Results for {{ student['first_name'] }} {{ student['last_name'] }}</h1>
+    <p><a href="/dashboard">Back to Dashboard </a></p>
+
+    {% if results %}
+    <table border ="1">
+        <tr>
+            <th>Quiz ID</th>
+            <th>Score</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ result['quiz_id'] }}  </td>
+            <td>{{ result['score'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <p>Average Score: {{ average }} </p>
+    {% else %}
+    <p>No Results</p>
+    {% endif %}
+
+</body>
+</html>

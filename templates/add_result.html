@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Quiz Result</title>
+</head>
+<body>
+
+    <h1>Add Quiz Result</h1>
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+
+    {% if error %}
+    <p style="color: red;">{{error}}</p>
+    {% endif %}
+
+    <form action="/results/add" method="post">
+
+        <p>Student:
+            <select name="student_id" >
+                {% for student in students %}
+                <option value="{{ student['id'] }}">{{ student['first_name'] }} {{ student['last_name'] }} </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>Quiz:
+            <select name ="quiz_id">
+                {% for quiz in quizzes %}
+                <option value="{{ quiz['id'] }}"> {{ quiz['subject'] }} ({{ quiz['quiz_date'] }})</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>Score: <input type="number" name="score"></p>
+        <input type="submit" value="Add Quiz Result">
+        </form>
+
+</body>
+</html>

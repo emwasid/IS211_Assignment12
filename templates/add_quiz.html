@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Quiz</title>
+
+</head>
+<body>
+
+    <h1>Add Quiz</h1>
+    <p><a href="/dashboard">Back to Dashboard</a></p>
+
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="/quiz/add" method="post">
+        <p>Subject: <input type="text" name="subject"></p>
+        <p>Number of Questions: <input type="number" name="num_questions"></p>
+        <p>Date: <input type="date" name="quiz_date"></p>
+        <input type="submit" value="Add Quiz">
+    </form>
+
+</body>
+</html>
